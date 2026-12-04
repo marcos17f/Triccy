@@ -13,7 +13,8 @@ export default function Nav() {
     let raf = 0
     const tick = () => {
       raf = 0
-      const el = document.elementFromPoint(innerWidth / 2, 34)
+      // ignora o próprio menu: pega o primeiro elemento embaixo dele
+      const el = document.elementsFromPoint(innerWidth / 2, 34).find((e) => !e.closest("header.nav"))
       const dark = !!el?.closest('[data-tone="dark"]')
       ref.current?.classList.toggle("on-dark", dark)
     }
