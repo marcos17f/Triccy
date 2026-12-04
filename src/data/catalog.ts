@@ -176,6 +176,10 @@ export const looks: { id: string; title: string; cover: string; pieces: string[]
   { id: "angelica", title: "Angélica", cover: J(4)[0], pieces: ["regata-angelica", "saia-sara"] },
 ]
 
+// Fotos de campanha (posts do feed sem texto); a lista fica em campanha.json, lida também por scripts/ingest.mjs.
+import campanhaIdx from "./campanha.json"
+export const campanha = (campanhaIdx as number[]).map((n) => `/media/posts/${String(n).padStart(3, "0")}.webp`)
+
 export const elasUsam = range(1, 14).map((n) => `/media/elas-usam/${String(n).padStart(3, "0")}.webp`)
 export const provadores = range(1, 16).map((n) => `/media/provadores/v${String(n).padStart(2, "0")}.mp4`)
 export const heroReels = ["r37", "r41", "r43", "r47"].map((r) => `/media/reels/${r}.mp4`)

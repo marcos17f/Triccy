@@ -110,6 +110,14 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .prog{flex:0 1 220px;height:2px;background:rgba(47,61,34,.2)}
 .prog i{display:block;height:100%;background:var(--green);transition:width .4s}
 
+/* campanha */
+.camp{padding:clamp(70px,12vh,130px) 0 clamp(40px,8vh,90px);background:var(--paper)}
+.camp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:34px}
+.camp h2{font-size:clamp(3.2rem,9.5vw,8rem)}
+.camp-track{display:flex;gap:12px;overflow-x:auto;padding:0 var(--pad);scrollbar-width:none;cursor:grab}
+.camp-track.drag{cursor:grabbing}
+.camp-track::-webkit-scrollbar{display:none}
+.camp-track img{flex:none;height:clamp(340px,62vh,600px);width:auto;background:var(--cream)}
 /* arara */
 .arara{background:var(--paper);min-height:100svh;padding:clamp(60px,10vh,110px) 0 40px;overflow:hidden}
 .arara h2{font-size:clamp(2.8rem,7.5vw,6rem);padding:0 var(--pad)}

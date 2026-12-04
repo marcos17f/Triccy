@@ -5,6 +5,7 @@ import Marquee from "@/components/Marquee"
 import Categorias from "@/components/Categorias"
 import Manifesto from "@/components/Manifesto"
 import Looks from "@/components/Looks"
+import Campanha from "@/components/Campanha"
 import Arara from "@/components/Arara"
 import Pecas from "@/components/Pecas"
 import Provadores from "@/components/Provadores"
@@ -26,6 +27,7 @@ export default function Home() {
         <Categorias />
         <Manifesto />
         <Looks />
+        <Campanha />
         <Arara />
         <Pecas />
         <Provadores />
