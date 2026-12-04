@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Media from "./Media"
-import { allProducts, brl, poster, waLink } from "@/data/catalog"
+import { allProducts, brl, poster } from "@/data/catalog"
+import { useCart } from "./Cart"
 
 // Destaques da arara: peças de várias categorias, uma de cada.
 const PICKS = ["camisa-cecilia", "blusa-fernanda", "vestido-sol", "saia-ruthi", "calca-nicole", "conjunto-luana", "vestido-carol", "blusa-morgana", "saia-fernanda", "coordenado-ana-clara"]
@@ -14,6 +15,7 @@ const PICKS = ["camisa-cecilia", "blusa-fernanda", "vestido-sol", "saia-ruthi", 
 export default function Arara() {
   const root = useRef<HTMLElement>(null)
   const rail = useRef<HTMLDivElement>(null)
+  const { add } = useCart()
   const items = PICKS.map((id) => allProducts.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p)
 
   useEffect(() => {
@@ -43,14 +45,14 @@ export default function Arara() {
         <div className="bar" />
         <div className="rail" ref={rail}>
           {items.map((p) => (
-            <a key={p.id} className="hang" data-cursor="Pedir" href={waLink(`Olá! Tenho interesse na ${p.name}.`)} target="_blank" rel="noopener noreferrer">
+            <button key={p.id} className="hang" data-cursor="Adicionar" onClick={() => add(p.id)} aria-label={`Adicionar ${p.name} à sacola`}>
               <div className="hang-in">
                 <i aria-hidden />
                 <Media src={p.imgs[0]} video={p.video} poster={p.video ? poster(p.video) : undefined} label={p.name} className="hang-img" />
                 <h3>{p.name}</h3>
                 <span>{brl(p.price)}</span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </div>

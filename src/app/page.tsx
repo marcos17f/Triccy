@@ -13,12 +13,13 @@ import ElasUsam from "@/components/ElasUsam"
 import Dona from "@/components/Dona"
 import Footer from "@/components/Footer"
 import WhatsAppChat from "@/components/WhatsAppChat"
+import { CartProvider } from "@/components/Cart"
 
 const FRASES = ["Tricô premium", "Caimento impecável", "Acabamento que dura", "Enviamos para todo o Brasil"]
 
 export default function Home() {
   return (
-    <>
+    <CartProvider>
       <Cursor />
       <Nav />
       <main>
@@ -36,6 +37,6 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppChat />
-    </>
+    </CartProvider>
   )
 }

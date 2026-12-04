@@ -2,14 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react"
 import Media from "./Media"
-import { categories, allProducts, brl, poster, waLink, type CategoryId } from "@/data/catalog"
+import { useCart } from "./Cart"
+import { categories, allProducts, brl, poster, sizeOptions, waLink, type CategoryId } from "@/data/catalog"
 
 const PAGE = 12
 
-// Grade com abas por categoria. Passar o mouse mostra a 2ª foto; clicar abre o WhatsApp com o nome da peça.
+// Grade com abas por categoria. Passar o mouse mostra a 2ª foto; escolhe o tamanho e adiciona à sacola.
 export default function Pecas() {
   const [cat, setCat] = useState<CategoryId | "todas">("todas")
   const [shown, setShown] = useState(PAGE)
+  const [sel, setSel] = useState<Record<string, string>>({})
+  const { add } = useCart()
 
   // A lista gigante de categorias avisa qual aba abrir.
   useEffect(() => {
@@ -32,19 +35,34 @@ export default function Pecas() {
         ))}
       </div>
       <ul className="grid">
-        {list.slice(0, shown).map((p) => (
-          <li key={p.id}>
-            <a data-cursor="Pedir" href={waLink(`Olá! Tenho interesse na ${p.name}${p.price ? ` (${brl(p.price)})` : ""}.`)} target="_blank" rel="noopener noreferrer">
+        {list.slice(0, shown).map((p) => {
+          const opts = sizeOptions(p)
+          const size = sel[p.id] ?? (opts.length === 1 ? opts[0] : "")
+          const need = opts.length > 1 && !size
+          return (
+            <li key={p.id}>
               <div className="card-media">
                 <Media src={p.imgs[0]} video={p.video} poster={p.video ? poster(p.video) : undefined} label={p.name} className="card-img a" />
                 {p.imgs[1] && <Media src={p.imgs[1]} label="" className="card-img b" />}
                 {p.soon && <em>Em breve</em>}
               </div>
               <h3>{p.name}</h3>
-              <p><span>{p.sizes ?? ""}</span><b>{brl(p.price)}</b></p>
-            </a>
-          </li>
-        ))}
+              <p><span>{opts.length === 1 ? opts[0] : ""}</span><b>{brl(p.price)}</b></p>
+              {opts.length > 1 && (
+                <div className="sizes" role="group" aria-label={`Tamanho de ${p.name}`}>
+                  {opts.map((o) => (
+                    <button key={o} aria-pressed={size === o} className={size === o ? "on" : ""} onClick={() => setSel((s) => ({ ...s, [p.id]: o }))}>{o}</button>
+                  ))}
+                </div>
+              )}
+              {p.soon ? (
+                <a className="add ghost" href={waLink(`Olá! Quero ser avisada quando chegar a ${p.name}.`)} target="_blank" rel="noopener noreferrer">Avise-me quando chegar</a>
+              ) : (
+                <button className="add" disabled={need} onClick={() => add(p.id, size)}>{need ? "Escolha o tamanho" : "Adicionar à sacola"}</button>
+              )}
+            </li>
+          )
+        })}
       </ul>
       {shown < list.length && <button className="pill dark more" onClick={() => setShown((s) => s + PAGE)}>Ver mais ({list.length - shown})</button>}
     </section>

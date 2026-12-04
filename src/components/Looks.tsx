@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Media from "./Media"
-import { looks, byId, brl, waLink } from "@/data/catalog"
+import { looks, byId, brl } from "@/data/catalog"
+import { useCart } from "./Cart"
 
 // "Compre o look": o look do centro fica nítido e os vizinhos desfocam; arrastar, setas e teclado trocam de look.
 export default function Looks() {
   const track = useRef<HTMLDivElement>(null)
+  const { addMany } = useCart()
   const [i, setI] = useState(0)
   const look = looks[i]
   const pieces = look.pieces.map(byId)
@@ -38,7 +40,7 @@ export default function Looks() {
     return () => { el.removeEventListener("pointerdown", pd); removeEventListener("pointermove", pm); removeEventListener("pointerup", pu); el.removeEventListener("scroll", sc) }
   }, [])
 
-  const msg = `Olá! Quero o look ${look.title}: ${pieces.map((p) => p.name).join(" + ")}.`
+
 
   return (
     <section id="looks" className="looks" onKeyDown={(e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1) }}>
@@ -52,7 +54,7 @@ export default function Looks() {
             ))}
           </ul>
           <p className="total"><span>Look completo</span><b>{allPriced ? brl(total) : "Consulte"}</b></p>
-          <a className="pill dark" data-cursor="Pedir" href={waLink(msg)} target="_blank" rel="noopener noreferrer">Pedir o look →</a>
+          <button className="pill dark" data-cursor="Adicionar" onClick={() => addMany(look.pieces)}>Adicionar o look à sacola →</button>
         </aside>
       </div>
       <div className="looks-track" ref={track} tabIndex={0} aria-label="Looks da Triccy">

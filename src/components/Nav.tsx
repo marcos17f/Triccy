@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react"
 import { waLink } from "@/data/catalog"
+import { useCart } from "./Cart"
 
 // O menu fica claro sobre seções escuras ([data-tone="dark"]) e escuro sobre as claras.
 export default function Nav() {
   const ref = useRef<HTMLElement>(null)
+  const { count, open } = useCart()
 
   useEffect(() => {
     let raf = 0
@@ -31,6 +33,7 @@ export default function Nav() {
         <a href="#pecas">Peças</a>
         <a href="#dona">A Triccy</a>
       </nav>
+      <button className="nav-bag" onClick={open} aria-label={`Abrir sacola, ${count} ${count === 1 ? "item" : "itens"}`}>Sacola<span>{count}</span></button>
       <a className="nav-cta" href={waLink("Olá! Vim pelo site da Triccy e quero ver as peças.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </header>
   )

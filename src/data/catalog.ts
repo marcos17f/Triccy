@@ -158,6 +158,15 @@ export const plusSizeVideos = range(1, 3).map((n) => ({
 }))
 export const allProducts: Product[] = [...products, ...plusSizeVideos]
 
+// "P/M/G" -> ["P","M","G"]; "M e G" -> ["M","G"]; "Tamanho único" -> ["Único"]; sem tamanho informado -> [] (a combinar).
+export const sizeOptions = (p: Product): string[] => {
+  if (!p.sizes) return []
+  if (/único/i.test(p.sizes)) return ["Único"]
+  return p.sizes.split(/\s*(?:\/|\be\b)\s*/).filter(Boolean)
+}
+export const categoryLabel = (c: CategoryId) => categories.find((x) => x.id === c)!.label
+export const cover = (p: Product) => p.imgs[0] ?? (p.video ? p.video.replace(/\.mp4$/, ".webp") : undefined)
+
 export const byId = (id: string) => allProducts.find((p) => p.id === id)!
 export const poster = (src: string) => src.replace(/\.mp4$/, ".webp")
 export const brl = (n?: number) => (n == null ? "Consulte" : n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }))
