@@ -4,12 +4,17 @@ import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Media from "./Media"
-import { products, brl } from "@/data/catalog"
+import { allProducts, brl, poster, waLink } from "@/data/catalog"
 
-// "Direto da arara": a seção fica fixa e a arara com as peças corre na horizontal conforme a rolagem.
+// Destaques da arara: peças de várias categorias, uma de cada.
+const PICKS = ["camisa-cecilia", "blusa-fernanda", "vestido-sol", "saia-ruthi", "calca-nicole", "conjunto-luana", "vestido-carol", "blusa-morgana", "saia-fernanda", "coordenado-ana-clara"]
+
+// "Direto da arara": a seção fica fixa e a arara corre na horizontal com o scroll.
+// As peças balançam nos cabides conforme a velocidade da rolagem.
 export default function Arara() {
   const root = useRef<HTMLElement>(null)
   const rail = useRef<HTMLDivElement>(null)
+  const items = PICKS.map((id) => allProducts.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p)
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -17,9 +22,14 @@ export default function Arara() {
     const mm = gsap.matchMedia()
     mm.add("(min-width: 800px)", () => {
       const dist = () => Math.max(0, rail.current!.scrollWidth - window.innerWidth + 80)
+      const sway = gsap.quickTo(".hang-in", "rotation", { duration: 0.6, ease: "power3" })
+      gsap.set(".hang-in", { transformOrigin: "50% 0" })
       gsap.to(rail.current, {
         x: () => -dist(), ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: {
+          trigger: root.current, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true,
+          onUpdate: (s) => { sway(gsap.utils.clamp(-5, 5, s.getVelocity() / -450)); gsap.delayedCall(0.12, () => sway(0)) },
+        },
       })
     })
     return () => mm.revert()
@@ -28,17 +38,19 @@ export default function Arara() {
   return (
     <section id="arara" ref={root} className="arara">
       <h2>Direto da arara</h2>
-      <p className="lead">Peças em tricô com caimento e acabamento impecáveis, do cabide para você.</p>
+      <p className="lead">Tricô com caimento e acabamento impecáveis, do cabide para você.</p>
       <div className="rack">
         <div className="bar" />
         <div className="rail" ref={rail}>
-          {products.map((p) => (
-            <article key={p.id} className="hang">
-              <i aria-hidden />
-              <Media src={p.media} video={p.video} label={p.name} className="hang-img" />
-              <h3>{p.name}</h3>
-              <span>{brl(p.price)}</span>
-            </article>
+          {items.map((p) => (
+            <a key={p.id} className="hang" data-cursor="Pedir" href={waLink(`Olá! Tenho interesse na ${p.name}.`)} target="_blank" rel="noopener noreferrer">
+              <div className="hang-in">
+                <i aria-hidden />
+                <Media src={p.imgs[0]} video={p.video} poster={p.video ? poster(p.video) : undefined} label={p.name} className="hang-img" />
+                <h3>{p.name}</h3>
+                <span>{brl(p.price)}</span>
+              </div>
+            </a>
           ))}
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { waLink } from "@/data/catalog"
+import { INSTAGRAM, waLink } from "@/data/catalog"
 
 export default function Footer() {
   const [nome, setNome] = useState("")
@@ -11,7 +11,8 @@ export default function Footer() {
     window.open(waLink(`Olá! ${n ? `Sou ${n}. ` : ""}Quero receber os lançamentos da Triccy.`), "_blank", "noopener,noreferrer")
   }
   return (
-    <footer className="foot">
+    <footer className="foot" data-tone="dark">
+      <svg className="foot-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden><path d="M0 120V0c260 0 330 120 720 120S1180 0 1440 0v120Z" /></svg>
       <div className="foot-main">
         <h2>Peça nova?<br />Você sabe antes.</h2>
         <form onSubmit={enviar}>
@@ -22,16 +23,18 @@ export default function Footer() {
         </form>
         <nav aria-label="Rodapé">
           <b>Loja</b>
-          <a href="#looks">Looks</a><a href="#arara">Arara</a><a href="#pecas">Peças</a>
+          <a href="#looks">Looks</a><a href="#arara">Arara</a><a href="#pecas">Peças</a><a href="#dona">A Triccy</a>
           <b>Ajuda</b>
           <a href={waLink("Olá! Tenho uma dúvida sobre tamanhos.")} target="_blank" rel="noopener noreferrer">Tamanhos</a>
           <a href={waLink("Olá! Tenho uma dúvida sobre entrega.")} target="_blank" rel="noopener noreferrer">Entrega</a>
+          <a href={waLink("Olá! Quero falar com a Daniela.")} target="_blank" rel="noopener noreferrer">(17) 99772-1592</a>
           <b>Siga</b>
-          <a href="https://www.instagram.com/triccytrico/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
       </div>
+      <div className="foot-word" aria-hidden>Triccy</div>
       <div className="foot-bar">
-        <span>© {new Date().getFullYear()} Triccy · São José do Rio Preto, SP · Enviamos para todo o Brasil</span>
+        <span>© {new Date().getFullYear()} Triccy · Tricô premium · São José do Rio Preto, SP · Enviamos para todo o Brasil</span>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </footer>

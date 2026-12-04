@@ -1,14 +1,35 @@
+"use client"
+
+import { useEffect, useRef } from "react"
 import { waLink } from "@/data/catalog"
 
+// O menu fica claro sobre seções escuras ([data-tone="dark"]) e escuro sobre as claras.
 export default function Nav() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      const el = document.elementFromPoint(innerWidth / 2, 34)
+      const dark = !!el?.closest('[data-tone="dark"]')
+      ref.current?.classList.toggle("on-dark", dark)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    tick()
+    addEventListener("scroll", onScroll, { passive: true })
+    return () => { removeEventListener("scroll", onScroll); cancelAnimationFrame(raf) }
+  }, [])
+
   return (
-    <header className="nav">
-      <a href="#topo" className="logo" aria-label="Triccy">TRICCY</a>
+    <header ref={ref} className="nav on-dark">
+      <a href="#topo" className="logo" aria-label="Triccy, tricô premium"><b>Triccy</b><small>Tricô premium</small></a>
       <nav aria-label="Principal">
         <a href="#categorias">Categorias</a>
         <a href="#looks">Looks</a>
         <a href="#arara">Arara</a>
         <a href="#pecas">Peças</a>
+        <a href="#dona">A Triccy</a>
       </nav>
       <a className="nav-cta" href={waLink("Olá! Vim pelo site da Triccy e quero ver as peças.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </header>

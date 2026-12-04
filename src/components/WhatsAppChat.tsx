@@ -37,8 +37,8 @@ export default function WhatsAppChat() {
       {open && (
         <form className="wa-box" onSubmit={send} role="dialog" aria-label="Conversar no WhatsApp">
           <header>
-            <span className="wa-av">T</span>
-            <div><strong>Triccy</strong><small>Responde pelo WhatsApp</small></div>
+            <span className="wa-av"><img src="/brand/perfil.webp" alt="" width={38} height={38} /></span>
+            <div><strong>Triccy</strong><small>Tricô premium · responde pelo WhatsApp</small></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fechar">×</button>
           </header>
           <div className="wa-body">
