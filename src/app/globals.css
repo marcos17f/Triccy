@@ -104,7 +104,7 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .look{flex:0 0 clamp(220px,28vw,380px);scroll-snap-align:center;aspect-ratio:3/4.3;overflow:hidden;filter:blur(7px) saturate(.8);opacity:.6;transform:scale(.9);transition:filter .5s,opacity .5s,transform .5s}
 .look.on{filter:none;opacity:1;transform:none}
 .look-img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
-.looks-ctrl{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px;font-size:.78rem;letter-spacing:.14em;padding:0 var(--pad)}
+.looks-ctrl span{white-space:nowrap}.looks-ctrl{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px;font-size:.78rem;letter-spacing:.14em;padding:0 var(--pad)}
 .looks-ctrl button{width:44px;height:44px;border:1px solid var(--green);border-radius:50%;transition:background .2s,color .2s}
 .looks-ctrl button:hover{background:var(--green);color:var(--cream)}
 .prog{flex:0 1 220px;height:2px;background:rgba(47,61,34,.2)}
@@ -123,7 +123,7 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .hang-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
 .hang h3{margin-top:12px;font-size:1.4rem;font-weight:600}
 .hang span{font-size:.85rem;color:var(--mute)}
-@media(max-width:799px){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}.hang{flex:0 0 62vw;scroll-snap-align:center}.arara{min-height:0}}
+@media(max-width:799px){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.hang{flex:0 0 62vw;scroll-snap-align:center}.arara{min-height:0}}
 
 /* peças */
 .pecas{padding:clamp(70px,12vh,130px) var(--pad)}
@@ -144,6 +144,7 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .grid b{color:var(--ink);font-weight:600}
 .more{display:block;margin:48px auto 0}
 
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:18px 12px}.grid h3{font-size:1.1rem}.grid p{flex-direction:column;font-size:.78rem}.tabs button{font-size:1rem}}
 /* provadores */
 .prov{background:var(--green);color:var(--cream);padding:clamp(70px,12vh,130px) 0}
 .prov-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:34px}
