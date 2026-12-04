@@ -1,0 +1,14 @@
+_raw/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# ferramentas locais
+.claude/
+.specify/
+dev.log
+instagram-cookies.txt
+_raw
+.next
+node_modules
