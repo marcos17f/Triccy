@@ -12,3 +12,5 @@ instagram-cookies.txt
 _raw
 .next
 node_modules
+.vercel
+.env*
