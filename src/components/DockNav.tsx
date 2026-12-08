@@ -16,15 +16,17 @@ const WIDTH = { split: 640, cards: 520, entries: 440 } as const
 export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: string; href: string }; tabs: DockTab[]; cta: DockCta; extra?: ReactNode }) {
   const [open, setOpen] = useState<number | null>(null)
   const [hover, setHover] = useState(0)
+  const [mob, setMob] = useState(false)
+  const [mt, setMt] = useState<number | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   const tab = open !== null ? tabs[open] : null
   const panel = tab?.panel
 
   useEffect(() => {
-    if (open === null) return
-    const away = (e: Event) => ref.current && !ref.current.contains(e.target as Node) && setOpen(null)
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null)
-    const close = () => setOpen(null)
+    if (open === null && !mob) return
+    const away = (e: Event) => ref.current && !ref.current.contains(e.target as Node) && (setOpen(null), setMob(false))
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(null), setMob(false))
+    const close = () => !mob && setOpen(null)
     document.addEventListener("pointerdown", away)
     document.addEventListener("keydown", esc)
     window.addEventListener("scroll", close, { passive: true })
@@ -33,13 +35,13 @@ export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: 
       document.removeEventListener("keydown", esc)
       window.removeEventListener("scroll", close)
     }
-  }, [open])
+  }, [open, mob])
 
-  const go = () => setOpen(null)
+  const go = () => { setOpen(null); setMob(false) }
 
   return (
     <div className="dk-wrap">
-      <div ref={ref} className={`dk${panel ? " dk-open" : ""}`} style={{ ["--dk-w" as string]: panel ? `${WIDTH[panel.type]}px` : undefined }}>
+      <div ref={ref} className={`dk${panel ? " dk-open" : ""}${mob ? " dk-mob" : ""}${extra ? " dk-has-extra" : ""}`} style={{ ["--dk-w" as string]: panel ? `${WIDTH[panel.type]}px` : undefined }}>
         <div className="dk-bar" role="navigation" aria-label="Principal">
           {brand && <a className="dk-brand" href={brand.href} onClick={go}>{brand.label}</a>}
           {tabs.map((t, i) =>
@@ -58,6 +60,10 @@ export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: 
               <a key={t.label} className="dk-tab" href={t.href} onClick={go}>{t.label}</a>
             ),
           )}
+          <button type="button" className="dk-menubtn" aria-expanded={mob} onClick={() => { setMob(!mob); setOpen(null); setMt(null) }}>
+            {mob ? "Fechar" : "Menu"}
+            <svg className="dk-chev" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
           {extra}
           <a className="dk-cta" href={cta.href} onClick={go} {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{cta.label}</a>
         </div>
@@ -110,6 +116,34 @@ export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: 
                   </a>
                 ))}
               </div>
+            )}
+          </div>
+        </div>
+        <div className="dk-mbody">
+          <div className="dk-minner">
+            {tabs.map((t, i) =>
+              t.panel ? (
+                <div key={t.label} className="dk-mgrp">
+                  <button type="button" className={`dk-mrow${mt === i ? " on" : ""}`} aria-expanded={mt === i} onClick={() => setMt(mt === i ? null : i)}>
+                    {t.label}
+                    <svg className="dk-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </button>
+                  <div className={`dk-msub${mt === i ? " on" : ""}`}>
+                    <div>
+                      {t.panel.items.map((it) => (
+                        <a key={it.title} className="dk-mitem" href={it.href} onClick={go}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={it.img} alt="" loading="lazy" />
+                          <span><b>{it.title}</b><small>{it.desc}</small></span>
+                          <i aria-hidden="true">↗</i>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a key={t.label} className="dk-mrow" href={t.href} onClick={go}>{t.label}<i aria-hidden="true">↗</i></a>
+              ),
             )}
           </div>
         </div>
