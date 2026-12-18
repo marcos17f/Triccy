@@ -35,6 +35,7 @@ export default function Footer() {
       <div className="foot-word" aria-hidden>Triccy</div>
       <div className="foot-bar">
         <span>© {new Date().getFullYear()} Triccy · Tricô premium · São José do Rio Preto, SP · Enviamos para todo o Brasil</span>
+        <span>Desenvolvido por <b>MarcosLab</b></span>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </footer>
